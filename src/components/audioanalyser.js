@@ -4,7 +4,7 @@ if (typeof AFRAME === 'undefined') {
 
 const {StreamedSong, supportsStreamedSong} = require('../utils/streamed-song');
 const {MediaCapture} = require('../utils/media-capture');
-const {isAacSong, MAX_SPARE_DECODE} = require('../utils');
+const {isAacSong, AAC_SONG_GAIN, MAX_SPARE_DECODE} = require('../utils');
 
 var audioBufferCache = {};
 
@@ -223,6 +223,8 @@ AFRAME.registerComponent('audioanalyser', {
 		analyser = this.analyser = this.context.createAnalyser();
 		gainNode = this.gainNode = this.context.createGain();
 		this.mediaGainNode = this.context.createGain();
+		this.songGainNode = this.context.createGain();
+		this.songGainNode.connect(gainNode);
 		gainNode.connect(analyser);
 		analyser.connect(this.context.destination);
 		analyser.fftSize = data.fftSize;
@@ -234,6 +236,7 @@ AFRAME.registerComponent('audioanalyser', {
 	refreshSource: function (speed) {
 		const src = this.data.src;
 		const isStale = () => this.data.src !== src;
+		this.songGainNode.gain.value = isAacSong(src) ? AAC_SONG_GAIN : 1;
 
 		if (this.isSafariOgg(src)) {
 			this.getBufferSource().then(bufferSource => {
@@ -295,7 +298,7 @@ AFRAME.registerComponent('audioanalyser', {
 
 		if (this.audioSource && !this.bufferConnected) {
 			try {
-				this.audioSource.connect(this.gainNode);
+				this.audioSource.connect(this.songGainNode);
 			} catch (e) {
 				console.log(e);
 			}
@@ -311,7 +314,7 @@ AFRAME.registerComponent('audioanalyser', {
 		const source = (this.audioSource = this.context.createBufferSource());
 		source.buffer = old.buffer;
 		old.disconnect();
-		if (this.bufferConnected) source.connect(this.gainNode);
+		if (this.bufferConnected) source.connect(this.songGainNode);
 	},
 
 	activateMediaSource: function () {
@@ -427,7 +430,7 @@ AFRAME.registerComponent('audioanalyser', {
 			.then(source => {
 				this.audioSource = source;
 				if (this.bufferConnected) {
-					source.connect(this.gainNode);
+					source.connect(this.songGainNode);
 				}
 
 				return source;
@@ -538,7 +541,7 @@ AFRAME.registerComponent('audioanalyser', {
 
 			captureThis.mediaSource = node;
 			captureThis.mediaSource.connect(captureThis.mediaGainNode);
-			captureThis.mediaGainNode.connect(captureThis.gainNode);
+			captureThis.mediaGainNode.connect(captureThis.songGainNode);
 
 			nodeCache[src] = {node, audio: captureThis.audio};
 

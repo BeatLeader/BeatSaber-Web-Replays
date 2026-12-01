@@ -569,7 +569,8 @@ function isFirefox() {
 	return navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
 }
 
-const AAC_SONG = 'song-aac';
+const AAC_SONG = 'song-aac-v2';
+const AAC_SONG_GAIN = 4;
 const MAX_SPARE_DECODE = 600;
 
 function isAacSong(src) {
@@ -663,6 +664,7 @@ module.exports.getCookie = getCookie;
 module.exports.checkAutoplay = checkAutoplay;
 module.exports.isFirefox = isFirefox;
 module.exports.AAC_SONG = AAC_SONG;
+module.exports.AAC_SONG_GAIN = AAC_SONG_GAIN;
 module.exports.isAacSong = isAacSong;
 module.exports.MAX_SPARE_DECODE = MAX_SPARE_DECODE;
 module.exports.createSilence = createSilence;

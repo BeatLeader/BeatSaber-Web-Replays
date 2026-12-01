@@ -1066,7 +1066,7 @@ async function fetchMapFile(url, type) {
 	return res[type]();
 }
 
-const PREFERS_AAC = document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') !== '' && !utils.isFirefox();
+const PREFERS_AAC = document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"') === '';
 const MAX_SONG_PROBES = 50;
 const songProbes = new Map();
 

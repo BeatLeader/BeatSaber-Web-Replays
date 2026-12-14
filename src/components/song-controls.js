@@ -1138,7 +1138,7 @@ AFRAME.registerComponent('song-controls', {
 			div.style.alignItems = 'center';
 
 			let nameLabel = document.createElement('tb');
-			nameLabel.innerHTML = '<b>' + (singlePlayer ? formatDate(dateFromUnix(user.replay.info.timestamp)) : user.name) + '</b>';
+			nameLabel.innerHTML = '<b>' + (singlePlayer && user.replay ? formatDate(dateFromUnix(user.replay.info.timestamp)) : user.name) + '</b>';
 			nameLabel.style.display = 'inline';
 			nameLabel.style.color = 'white';
 

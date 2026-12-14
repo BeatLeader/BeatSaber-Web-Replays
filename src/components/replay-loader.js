@@ -159,13 +159,13 @@ AFRAME.registerComponent('replay-loader', {
 								difficulty: difficultyFromName(replay.info.difficulty),
 								index,
 								color: replay.color,
-								playerID: replay.info.playerID + index,
+								playerID: replay.info.playerID,
 								mode: replay.info.mode,
 								jd,
 							},
 							null
 						);
-						this.el.sceneEl.emit('colorChanged', {index, color: replay.color, playerID: replay.info.playerID + index}, null);
+						this.el.sceneEl.emit('colorChanged', {index, color: replay.color, playerID: replay.info.playerID}, null);
 						if (this.challenge) {
 							this.processScores(replay);
 						}
@@ -224,7 +224,7 @@ AFRAME.registerComponent('replay-loader', {
 					country: data.country,
 					countryIcon: `assets/flags/${data.country.toLowerCase()}.png`,
 					profileLink: `https://beatleader.com/u/${data.id}`,
-					id: data.id + index,
+					id: playerID + index,
 				};
 				this.users.push(user);
 				this.el.sceneEl.emit('userloaded', user, null);
